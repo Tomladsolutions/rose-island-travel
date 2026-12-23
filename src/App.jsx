@@ -81,12 +81,38 @@ function Footer() {
         <div>
           <Logo />
           <p>Personalised journeys, unforgettable memories and travel planned around you.</p>
+          <div className="social-links" aria-label="Social media">
+            <a
+              href="https://www.instagram.com/roseislandtravel"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Rose Island Travel on Instagram"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="5" />
+                <circle cx="12" cy="12" r="4" />
+                <circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none" />
+              </svg>
+            </a>
+            <a
+              href="https://www.facebook.com/roseislandweb/"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Rose Island Travel on Facebook"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M13.8 21v-8h2.7l.4-3h-3.1V8.1c0-.9.3-1.5 1.6-1.5h1.7V3.9c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3V10H7.7v3h2.7v8h3.4Z" />
+              </svg>
+            </a>
+          </div>
         </div>
         <div>
           <h4>Explore</h4>
           <NavLink to="/destinations">Destinations</NavLink>
           <NavLink to="/services">Our services</NavLink>
           <NavLink to="/about">About us</NavLink>
+          <NavLink to="/terms">Terms & conditions</NavLink>
+          <NavLink to="/privacy-policy">Privacy policy</NavLink>
         </div>
         <div>
           <h4>Contact</h4>
@@ -97,7 +123,12 @@ function Footer() {
       </div>
       <div className="footer-bottom">
         <span>© 2026 Rose Island Travel</span>
-        <span>Thoughtfully planned. Personally delivered.</span>
+        <span>
+          Built by{' '}
+          <a href="https://tomladsolutions.com" target="_blank" rel="noreferrer">
+            Tomlad Solutions
+          </a>
+        </span>
       </div>
     </footer>
   )
@@ -417,6 +448,78 @@ function Contact() {
   )
 }
 
+function TermsAndConditions() {
+  return (
+    <main>
+      <PageHero
+        eyebrow="Legal"
+        title="Terms & conditions"
+        text="Please read these terms carefully before using our website or booking travel services."
+        image={`${assets}/imgi_23_scenic-view-of-an-airplane-wing-flying-high-above-the-clouds-on-a-clear-day-PFeXf4yUq2TSRZoaCx3qjg.jpg`}
+      />
+      <section className="section legal-section">
+        <div className="container legal-content">
+          <p>By using the Rose Island Travel website or services, you agree to these terms. They cover website use, travel enquiries, bookings and our responsibilities.</p>
+
+          <h2>Bookings and payments</h2>
+          <p>A booking is confirmed only after availability has been checked and the required payment or deposit has been received. Prices, availability and travel requirements may change until confirmed in writing.</p>
+
+          <h2>Prices and itineraries</h2>
+          <p>Quotes are prepared based on the information available at the time of enquiry. Final itinerary details, taxes, baggage rules and supplier terms will be confirmed before payment.</p>
+
+          <h2>Changes and cancellations</h2>
+          <p>Supplier fares and policies may include non-refundable or partially refundable charges. Amendment or cancellation fees will be communicated before changes are made.</p>
+
+          <h2>Travellers’ responsibilities</h2>
+          <p>Travellers are responsible for valid passports, visas, health requirements, insurance and accurate personal information. Please review all booking documents and report any error promptly.</p>
+
+          <h2>Liability</h2>
+          <p>Rose Island Travel arranges services with independent airlines, hotels, tour operators and other providers. We are not responsible for delays or disruptions caused by those providers or circumstances outside our control.</p>
+
+          <h2>Contact</h2>
+          <p>For questions about these terms, contact <a href="mailto:admin@roseislandtravel.com">admin@roseislandtravel.com</a> or call <a href="tel:+2348101403008">+234 810 140 3008</a>.</p>
+        </div>
+      </section>
+    </main>
+  )
+}
+
+function PrivacyPolicy() {
+  return (
+    <main>
+      <PageHero
+        eyebrow="Legal"
+        title="Privacy policy"
+        text="How Rose Island Travel collects, uses and protects personal information."
+        image={`${assets}/imgi_24_file_000000009074824690f5e27fbc2295e-72ixuyl4Txpd2giU8ctu8w.png`}
+      />
+      <section className="section legal-section">
+        <div className="container legal-content">
+          <p>Rose Island Travel respects your privacy and handles personal information responsibly. This policy explains what we collect, why we collect it and how you can contact us.</p>
+
+          <h2>Information we collect</h2>
+          <p>We may collect your name, contact details, travel preferences, passport or visa information when required for a booking, and the details you submit through our enquiry forms.</p>
+
+          <h2>How we use information</h2>
+          <p>We use personal information to respond to enquiries, arrange travel services, communicate about bookings and meet legal or supplier requirements.</p>
+
+          <h2>Sharing information</h2>
+          <p>Information may be shared only with airlines, hotels, visa authorities, insurers, tour providers or professional advisers when necessary to deliver a requested service or comply with the law.</p>
+
+          <h2>Data retention and security</h2>
+          <p>We retain personal information only for as long as necessary for bookings, legal obligations and legitimate business needs. We use reasonable measures to protect it from unauthorised access or misuse.</p>
+
+          <h2>Your choices</h2>
+          <p>You may request access, correction or deletion of your personal information, subject to legal and booking-record requirements, by contacting our team.</p>
+
+          <h2>Contact</h2>
+          <p>For privacy enquiries, email <a href="mailto:admin@roseislandtravel.com">admin@roseislandtravel.com</a> or call <a href="tel:+2348101403008">+234 810 140 3008</a>.</p>
+        </div>
+      </section>
+    </main>
+  )
+}
+
 function App() {
   return (
     <BrowserRouter>
@@ -429,6 +532,8 @@ function App() {
         <Route path="/services" element={<Services />} />
         <Route path="/plan-trip" element={<Contact />} />
         <Route path="/contact" element={<Contact />} />
+        <Route path="/terms" element={<TermsAndConditions />} />
+        <Route path="/privacy-policy" element={<PrivacyPolicy />} />
       </Routes>
       <Footer />
     </BrowserRouter>
