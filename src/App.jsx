@@ -36,7 +36,7 @@ function ScrollToTop() {
 function Logo() {
   return (
     <NavLink className="logo" to="/" aria-label="Rose Island Travel home">
-      <img src="/assets/rose-island-logo-header.png" alt="Rose Island Travel" />
+      <img src="/assets/rose-island-logo-transparent.png" alt="Rose Island Travel" />
     </NavLink>
   )
 }
@@ -47,6 +47,18 @@ function Header() {
   const close = () => setOpen(false)
 
   useEffect(() => {
+    document.body.style.overflow = open ? 'hidden' : ''
+    const closeOnEscape = (event) => {
+      if (event.key === 'Escape') setOpen(false)
+    }
+    window.addEventListener('keydown', closeOnEscape)
+    return () => {
+      document.body.style.overflow = ''
+      window.removeEventListener('keydown', closeOnEscape)
+    }
+  }, [open])
+
+  useEffect(() => {
     const updateHeader = () => setScrolled(window.scrollY > 24)
     updateHeader()
     window.addEventListener('scroll', updateHeader, { passive: true })
@@ -54,10 +66,10 @@ function Header() {
   }, [])
 
   return (
-    <header className={scrolled ? 'site-header scrolled' : 'site-header'}>
+    <header className={`site-header${scrolled ? ' scrolled' : ''}${open ? ' menu-open' : ''}`}>
       <div className="header-inner">
         <Logo />
-        <button className="menu-button" type="button" onClick={() => setOpen(!open)} aria-expanded={open} aria-label="Toggle menu">
+        <button className="menu-button" type="button" onClick={() => setOpen(!open)} aria-expanded={open} aria-label={open ? 'Close menu' : 'Open menu'}>
           <span />
           <span />
         </button>

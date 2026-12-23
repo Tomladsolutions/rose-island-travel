@@ -78,20 +78,20 @@ h3 {
 }
 
 .logo img {
-  width: 340px;
-  height: 82px;
+  width: 300px;
+  height: 76px;
   object-fit: contain;
   object-position: center;
-  background: #fff;
+  background: transparent;
   border-radius: 0;
-  padding: 2px 6px;
+  padding: 0;
   box-shadow: none;
 }
 
 .footer .logo img {
   filter: none;
-  width: 300px;
-  height: 118px;
+  width: 270px;
+  height: 106px;
 }
 
 .logo-mark {
@@ -971,20 +971,46 @@ h3 {
     width: 20px;
     height: 1px;
     background: var(--ink);
+    transition: transform 180ms ease;
+  }
+
+  .site-header.menu-open {
+    height: 100dvh;
+    background: #fff;
+  }
+
+  .site-header.menu-open .header-inner {
+    height: 76px;
+  }
+
+  .site-header.menu-open .menu-button {
+    position: relative;
+    z-index: 22;
+  }
+
+  .site-header.menu-open .menu-button span:first-child {
+    transform: translateY(4px) rotate(45deg);
+  }
+
+  .site-header.menu-open .menu-button span:last-child {
+    transform: translateY(-4px) rotate(-45deg);
   }
 
   .nav {
-    position: absolute;
+    position: fixed;
+    z-index: 21;
     top: 76px;
-    left: 16px;
-    right: 16px;
+    left: 0;
+    right: 0;
+    bottom: 0;
     display: none;
     flex-direction: column;
     align-items: stretch;
     gap: 0;
     background: #fff;
     color: var(--ink);
-    padding: 12px;
+    padding: 28px 16px 16px;
+    overflow-y: auto;
   }
 
   .nav.open {
@@ -993,7 +1019,8 @@ h3 {
 
   .nav a {
     border-bottom: 1px solid #eee;
-    padding: 14px 10px;
+    padding: 20px 16px;
+    font-size: 18px;
   }
 
   .nav a.active:not(.nav-cta) {
@@ -1067,13 +1094,13 @@ h3 {
 
 @media (max-width: 620px) {
   .logo img {
-    width: 230px;
-    height: 64px;
+    width: 210px;
+    height: 60px;
   }
 
   .footer .logo img {
-    width: 220px;
-    height: 86px;
+    width: 200px;
+    height: 78px;
   }
 
   .logo-copy strong {
