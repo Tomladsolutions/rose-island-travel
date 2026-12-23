@@ -1,0 +1,438 @@
+import { useEffect, useState } from 'react'
+import { BrowserRouter, NavLink, Route, Routes, useLocation } from 'react-router-dom'
+import './App.css'
+
+const assets = '/assets'
+
+const destinations = [
+  {
+    name: 'Zanzibar',
+    eyebrow: 'Tropical escape',
+    text: 'Turquoise water, spice markets and white sand beaches. A warm island experience made beautifully simple.',
+    image: `${assets}/imgi_11_IMG-20261202-WA0020-Tt2yBvL0DvcbV-jDCI5NUQ.jpg`,
+  },
+  {
+    name: 'Ghana',
+    eyebrow: 'Culture & heritage',
+    text: 'From Accra to Cape Coast, discover bold cuisine, historic landmarks and welcoming people.',
+    image: `${assets}/imgi_12_IMG-20261202-WA0024-mbSHMK3P-qoVm_KPvh_6BA.jpg`,
+  },
+  {
+    name: 'Rwanda',
+    eyebrow: 'Nature & discovery',
+    text: 'Meet Kigali, the land of a thousand hills, and experience Rwanda through thoughtful local journeys.',
+    image: `${assets}/imgi_13_IMG-20261202-WA0022-_YYvDh01TF0E-gsFEUizQQ.jpg`,
+  },
+]
+
+function ScrollToTop() {
+  const { pathname } = useLocation()
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [pathname])
+  return null
+}
+
+function Logo() {
+  return (
+    <NavLink className="logo" to="/" aria-label="Rose Island Travel home">
+      <img src="/assets/rose-island-logo-header.png" alt="Rose Island Travel" />
+    </NavLink>
+  )
+}
+
+function Header() {
+  const [open, setOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
+  const close = () => setOpen(false)
+
+  useEffect(() => {
+    const updateHeader = () => setScrolled(window.scrollY > 24)
+    updateHeader()
+    window.addEventListener('scroll', updateHeader, { passive: true })
+    return () => window.removeEventListener('scroll', updateHeader)
+  }, [])
+
+  return (
+    <header className={scrolled ? 'site-header scrolled' : 'site-header'}>
+      <div className="header-inner">
+        <Logo />
+        <button className="menu-button" type="button" onClick={() => setOpen(!open)} aria-expanded={open} aria-label="Toggle menu">
+          <span />
+          <span />
+        </button>
+        <nav className={open ? 'nav open' : 'nav'} aria-label="Main navigation">
+          <NavLink to="/" end onClick={close}>Home</NavLink>
+          <NavLink to="/destinations" onClick={close}>Destinations</NavLink>
+          <NavLink to="/about" onClick={close}>About</NavLink>
+          <NavLink to="/services" onClick={close}>Services</NavLink>
+          <NavLink to="/contact" onClick={close}>Contact</NavLink>
+          <NavLink className="nav-cta" to="/plan-trip" onClick={close}>Plan trip</NavLink>
+        </nav>
+      </div>
+    </header>
+  )
+}
+
+function Footer() {
+  return (
+    <footer className="footer">
+      <div className="footer-main">
+        <div>
+          <Logo />
+          <p>Personalised journeys, unforgettable memories and travel planned around you.</p>
+        </div>
+        <div>
+          <h4>Explore</h4>
+          <NavLink to="/destinations">Destinations</NavLink>
+          <NavLink to="/services">Our services</NavLink>
+          <NavLink to="/about">About us</NavLink>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <a href="tel:+2348101403008">+234 810 140 3008</a>
+          <a href="mailto:admin@roseislandtravel.com">admin@roseislandtravel.com</a>
+          <span>Ibadan, Oyo State, Nigeria</span>
+        </div>
+      </div>
+      <div className="footer-bottom">
+        <span>© 2026 Rose Island Travel</span>
+        <span>Thoughtfully planned. Personally delivered.</span>
+      </div>
+    </footer>
+  )
+}
+
+function PageHero({ eyebrow, title, text, image }) {
+  return (
+    <section className="page-hero" style={{ '--hero-image': `url(${image})` }}>
+      <div className="page-hero-shade" />
+      <div className="container page-hero-content">
+        <p className="eyebrow light">{eyebrow}</p>
+        <h1>{title}</h1>
+        {text && <p className="page-hero-text">{text}</p>}
+      </div>
+    </section>
+  )
+}
+
+function Home() {
+  return (
+    <>
+      <main>
+        <section className="home-hero">
+          <img src={`${assets}/imgi_24_file_000000009074824690f5e27fbc2295e7-72ixuyl4Txpd2giU8ctu8w.png`} alt="Rose Island Travel office" />
+          <div className="home-hero-overlay" />
+          <div className="container home-hero-content">
+            <p className="eyebrow light">The world is waiting</p>
+            <h1>Your next story<br />starts here.</h1>
+            <p>Personalised travel experiences, memorable destinations and expert support — all within your budget.</p>
+            <div className="hero-actions">
+              <NavLink className="button primary" to="/destinations">Explore destinations</NavLink>
+              <NavLink className="button ghost" to="/plan-trip">Plan trip</NavLink>
+            </div>
+          </div>
+        </section>
+
+        <section className="intro section">
+          <div className="container intro-grid">
+            <div>
+              <p className="eyebrow">About Rose Island</p>
+              <h2>Travel made personal, smooth and memorable.</h2>
+            </div>
+            <div className="intro-copy">
+              <p>We specialise in creating rewarding travel experiences tailored to your interests, budget and pace. From visas and flights to tours and accommodation, every detail is handled with care.</p>
+              <NavLink className="text-link" to="/about">Discover our story <span>→</span></NavLink>
+            </div>
+          </div>
+        </section>
+
+        <section className="destinations section">
+          <div className="container">
+            <div className="section-heading">
+              <div>
+                <p className="eyebrow">Handpicked escapes</p>
+                <h2>Where do you want to go?</h2>
+              </div>
+              <NavLink className="text-link" to="/destinations">View all destinations <span>→</span></NavLink>
+            </div>
+            <div className="destination-grid">
+              {destinations.map((item) => (
+                <NavLink className="destination-card" to="/destinations" key={item.name}>
+                  <img src={item.image} alt={item.name} />
+                  <div className="destination-card-shade" />
+                  <div>
+                    <p>{item.eyebrow}</p>
+                    <h3>{item.name}</h3>
+                  </div>
+                  <span className="round-arrow">↗</span>
+                </NavLink>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="packages section">
+          <div className="container">
+            <div className="section-heading">
+              <div>
+                <p className="eyebrow">Signature journeys</p>
+                <h2>Trips worth leaving for.</h2>
+              </div>
+              <NavLink className="text-link" to="/contact">Ask for availability <span>→</span></NavLink>
+            </div>
+            <div className="package-grid">
+              <article className="package-card">
+                <img src={`${assets}/imgi_11_IMG-20261202-WA0020-Tt2yBvL0DvcbV-jDCI5NUQ.jpg`} alt="Dar es Salaam and Zanzibar February experience" />
+                <div className="package-card-copy">
+                  <p className="eyebrow">February 2027</p>
+                  <h3>Dar es Salaam & Zanzibar</h3>
+                  <p>From Lagos · 10–16 February · Flights, hotel, breakfast, visa, transfers, insurance and activities.</p>
+                  <NavLink className="text-link" to="/contact">View trip <span>→</span></NavLink>
+                </div>
+              </article>
+              <article className="package-card">
+                <img src={`${assets}/imgi_7_IMG-20261202-WA0021-YwVhyb5Vl0kCoMe5QDW87g.jpg`} alt="Benin Republic Valentine road trip" />
+                <div className="package-card-copy">
+                  <p className="eyebrow">Valentine’s escape</p>
+                  <h3>Benin Republic Road Trip</h3>
+                  <p>12–15 February 2027 · Cotonou, Ouidah, the Amazon Statue, beaches and cultural experiences.</p>
+                  <NavLink className="text-link" to="/contact">View trip <span>→</span></NavLink>
+                </div>
+              </article>
+              <article className="package-card">
+                <img src={`${assets}/imgi_13_IMG-20261202-WA0022-_YYvDh01TF0E-gsFEUizQQ.jpg`} alt="Kigali Rwanda tour" />
+                <div className="package-card-copy">
+                  <p className="eyebrow">January 2027</p>
+                  <h3>Kigali, Rwanda</h3>
+                  <p>14–19 January · Flights, hotel, breakfast, airport transfer, ground transport and guided activities.</p>
+                  <NavLink className="text-link" to="/contact">View trip <span>→</span></NavLink>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section className="service-banner section">
+          <div className="container service-banner-grid">
+            <div className="service-banner-image">
+              <img src={`${assets}/imgi_23_scenic-view-of-an-airplane-wing-flying-high-above-the-clouds-on-a-clear-day-PFeXf4yUq2TSRZoaCx3qjg.jpg`} alt="View from an aeroplane" />
+              <div className="image-caption">Expert support, from takeoff to touchdown</div>
+            </div>
+            <div className="service-banner-copy">
+              <p className="eyebrow">Everything in one place</p>
+              <h2>Less planning.<br />More exploring.</h2>
+              <div className="service-list">
+                <span>01. Flight bookings</span>
+                <span>02. Visa assistance</span>
+                <span>03. Hotels & tours</span>
+                <span>04. Airport transfers</span>
+              </div>
+              <NavLink className="button dark" to="/services">See our services</NavLink>
+            </div>
+          </div>
+        </section>
+
+        <section className="testimonial section">
+          <div className="container testimonial-inner">
+            <p className="quote-mark">“</p>
+            <blockquote>My journey was seamless from the start. Rose Island Travel handled every detail and made my dream trip feel completely effortless.</blockquote>
+            <p className="testimonial-author">— Victor Adeyemi, Ghana & Zanzibar traveller</p>
+          </div>
+        </section>
+
+        <section className="cta-band">
+          <div className="container cta-inner">
+            <div>
+              <p className="eyebrow light">Ready when you are</p>
+              <h2>Let’s plan something unforgettable.</h2>
+            </div>
+            <NavLink className="button warm" to="/plan-trip">Start planning</NavLink>
+          </div>
+        </section>
+      </main>
+    </>
+  )
+}
+
+function Destinations() {
+  return (
+    <main>
+      <PageHero eyebrow="Discover the world" title="Destinations" text="Choose a place that inspires you. We’ll shape the journey around you." image={`${assets}/imgi_23_scenic-view-of-an-airplane-wing-flying-high-above-the-clouds-on-a-clear-day-PFeXf4yUq2TSRZoaCx3qjg.jpg`} />
+      <section className="section">
+        <div className="container destination-detail-grid">
+          {destinations.map((item, index) => (
+            <article className="destination-detail" key={item.name}>
+              <div className="destination-detail-image">
+                <img src={item.image} alt={item.name} />
+                <span>0{index + 1}</span>
+              </div>
+              <div className="destination-detail-copy">
+                <p className="eyebrow">{item.eyebrow}</p>
+                <h2>{item.name}</h2>
+                <p>{item.text}</p>
+                <NavLink className="text-link" to="/contact">Plan this trip <span>→</span></NavLink>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+    </main>
+  )
+}
+
+function About() {
+  return (
+    <main>
+      <PageHero eyebrow="Our story" title="Travel with purpose." text="A team that listens, plans carefully and stays by your side." image={`${assets}/imgi_24_file_000000009074824690f5e27fbc2295e7-72ixuyl4Txpd2giU8ctu8w.png`} />
+      <section className="section">
+        <div className="container about-grid">
+          <div className="about-image">
+            <img src={`${assets}/imgi_24_file_000000009074824690f5e27fbc2295e7-72ixuyl4Txpd2giU8ctu8w.png`} alt="Rose Island Travel office" />
+          </div>
+          <div className="about-copy">
+            <p className="eyebrow">Who we are</p>
+            <h2>Big adventures begin with honest conversations.</h2>
+            <p>Rose Island Travel is a personalised travel service for people who want every journey to feel considered. We combine local knowledge, trusted partners and practical planning to create travel experiences that fit real budgets and real lives.</p>
+            <p>Whether you’re booking a first international trip, reuniting with loved ones or chasing a new adventure, we make the process clear from start to finish.</p>
+            <div className="about-stats">
+              <div><strong>1:1</strong><span>Personal planning</span></div>
+              <div><strong>9+</strong><span>Travel destinations</span></div>
+              <div><strong>360°</strong><span>Trip support</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  )
+}
+
+function Services() {
+  const services = [
+    ['Visa assistance', 'Guidance and support for United Kingdom, Schengen, USA, Canada, UAE, Qatar and more.', '01'],
+    ['Flights & hotels', 'Flights and accommodation selected around your timing, comfort and budget.', '02'],
+    ['Curated tours', 'Local highlights, cultural experiences and tailored activities without the guesswork.', '03'],
+    ['Airport & transfers', 'Smooth pickups and dependable ground transportation from arrival to departure.', '04'],
+  ]
+  return (
+    <main>
+      <PageHero eyebrow="Plan with confidence" title="Our services" text="Every essential detail, thoughtfully arranged by one dedicated team." image={`${assets}/imgi_23_scenic-view-of-an-airplane-wing-flying-high-above-the-clouds-on-a-clear-day-PFeXf4yUq2TSRZoaCx3qjg.jpg`} />
+      <section className="section">
+        <div className="container">
+          <div className="services-grid">
+            {services.map(([title, text, number]) => (
+              <article className="service-card" key={title}>
+                <span className="service-number">{number}</span>
+                <h2>{title}</h2>
+                <p>{text}</p>
+                <NavLink className="text-link" to="/contact">Ask about this <span>→</span></NavLink>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+    </main>
+  )
+}
+
+function Contact() {
+  const [sent, setSent] = useState(false)
+  const submit = (event) => {
+    event.preventDefault()
+    setSent(true)
+  }
+
+  return (
+    <main>
+      <PageHero eyebrow="Let’s talk" title="Start planning." text="Tell us where you dream of going. We’ll take it from there." image={`${assets}/imgi_24_file_000000009074824690f5e27fbc2295e7-72ixuyl4Txpd2giU8ctu8w.png`} />
+      <section className="section contact-section">
+        <div className="container contact-grid">
+          <div className="contact-details">
+            <p className="eyebrow">Get in touch</p>
+            <h2>We’re ready to help.</h2>
+            <a href="tel:+2348101403008"><span>Call us</span>+234 810 140 3008</a>
+            <a href="tel:+2347080022777"><span>Alternate</span>+234 708 002 2777</a>
+            <a href="mailto:admin@roseislandtravel.com"><span>Email</span>admin@roseislandtravel.com</a>
+            <p><span>Office</span>2 Bode Wasiimi, Bashorun Road, Ibadan, Oyo State</p>
+          </div>
+          <form className="contact-form" onSubmit={submit}>
+            {sent ? (
+              <div className="success-message">
+                <p className="eyebrow">Thank you</p>
+                <h2>Your enquiry has been received.</h2>
+                <p>Our travel team will be in touch shortly.</p>
+                <button type="button" className="button dark" onClick={() => setSent(false)}>Send another enquiry</button>
+              </div>
+            ) : (
+              <>
+                <div className="form-row">
+                  <label>Full name<input name="name" required placeholder="Your name" /></label>
+                  <label>Email address<input name="email" type="email" required placeholder="you@email.com" /></label>
+                </div>
+                <div className="form-row">
+                  <label>Phone number<input name="phone" type="tel" placeholder="+234" /></label>
+                  <label>Interested in
+                    <select name="service" defaultValue="">
+                      <option value="" disabled>Select a service</option>
+                      <option>Visa assistance</option>
+                      <option>Flight booking</option>
+                      <option>Hotel booking</option>
+                      <option>Custom tour</option>
+                      <option>Complete holiday package</option>
+                    </select>
+                  </label>
+                </div>
+                <div className="form-row">
+                  <label>Destination<input name="destination" required placeholder="Where would you like to go?" /></label>
+                  <label>Preferred travel date<input name="date" type="month" /></label>
+                </div>
+                <div className="form-row">
+                  <label>Number of travellers
+                    <select name="travellers" defaultValue="1">
+                      <option value="1">1 traveller</option>
+                      <option value="2">2 travellers</option>
+                      <option value="3">3 travellers</option>
+                      <option value="4">4 travellers</option>
+                      <option value="5+">5+ travellers</option>
+                    </select>
+                  </label>
+                  <label>Approximate budget
+                    <select name="budget" defaultValue="">
+                      <option value="" disabled>Select a budget</option>
+                      <option>Under ₦500,000</option>
+                      <option>₦500,000 – ₦1,000,000</option>
+                      <option>₦1,000,000 – ₦2,500,000</option>
+                      <option>₦2,500,000+</option>
+                    </select>
+                  </label>
+                </div>
+                <label>Tell us about your trip<textarea name="message" rows="5" required placeholder="Destination, dates and what matters most to you..." /></label>
+                <button className="button dark" type="submit">Send enquiry</button>
+              </>
+            )}
+          </form>
+        </div>
+      </section>
+    </main>
+  )
+}
+
+function App() {
+  return (
+    <BrowserRouter>
+      <ScrollToTop />
+      <Header />
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/destinations" element={<Destinations />} />
+        <Route path="/about" element={<About />} />
+        <Route path="/services" element={<Services />} />
+        <Route path="/plan-trip" element={<Contact />} />
+        <Route path="/contact" element={<Contact />} />
+      </Routes>
+      <Footer />
+    </BrowserRouter>
+  )
+}
+
+export default App
