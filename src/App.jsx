@@ -33,10 +33,42 @@ function ScrollToTop() {
   return null
 }
 
+function RouteMetadata() {
+  const { pathname } = useLocation()
+
+  useEffect(() => {
+    const pages = {
+      '/': ['Rose Island Travel | Personalised Trips and Travel Services', 'Personalised travel experiences, memorable destinations and complete support with flights, hotels, visas and tours.'],
+      '/destinations': ['Destinations | Rose Island Travel', 'Explore Rose Island Travel destinations including Zanzibar, Ghana and Rwanda.'],
+      '/about': ['About Us | Rose Island Travel', 'Learn about Rose Island Travel and our personal approach to planning memorable journeys.'],
+      '/services': ['Travel Services | Rose Island Travel', 'Explore flight, hotel, visa, tour and airport transfer services from Rose Island Travel.'],
+      '/contact': ['Contact Rose Island Travel', 'Contact Rose Island Travel to plan flights, visas, hotels, tours and personalised holidays.'],
+      '/plan-trip': ['Plan Your Trip | Rose Island Travel', 'Share your travel plans and let Rose Island Travel arrange a personalised itinerary.'],
+      '/terms': ['Terms & Conditions | Rose Island Travel', 'Read the terms and conditions for Rose Island Travel website and travel services.'],
+      '/privacy-policy': ['Privacy Policy | Rose Island Travel', 'Learn how Rose Island Travel collects, uses and protects personal information.'],
+    }
+    const [title, description] = pages[pathname] || pages['/']
+    document.title = title
+
+    let descriptionMeta = document.querySelector('meta[name="description"]')
+    if (descriptionMeta) descriptionMeta.setAttribute('content', description)
+
+    let canonical = document.querySelector('link[rel="canonical"]')
+    if (!canonical) {
+      canonical = document.createElement('link')
+      canonical.setAttribute('rel', 'canonical')
+      document.head.appendChild(canonical)
+    }
+    canonical.setAttribute('href', `https://roseislandtravel.com${pathname}`)
+  }, [pathname])
+
+  return null
+}
+
 function Logo() {
   return (
     <NavLink className="logo" to="/" aria-label="Rose Island Travel home">
-      <img src="/assets/rose-island-logo-transparent.png" alt="Rose Island Travel" />
+      <img src="/assets/rose-island-travel-logo.png" alt="Rose Island Travel" />
     </NavLink>
   )
 }
@@ -536,6 +568,7 @@ function App() {
   return (
     <BrowserRouter>
       <ScrollToTop />
+      <RouteMetadata />
       <Header />
       <Routes>
         <Route path="/" element={<Home />} />

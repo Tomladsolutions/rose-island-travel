@@ -78,8 +78,8 @@ h3 {
 }
 
 .logo img {
-  width: 300px;
-  height: 76px;
+  width: 310px;
+  height: 78px;
   object-fit: contain;
   object-position: center;
   background: transparent;
@@ -90,8 +90,8 @@ h3 {
 
 .footer .logo img {
   filter: none;
-  width: 270px;
-  height: 106px;
+  width: 290px;
+  height: 112px;
 }
 
 .logo-mark {
@@ -1094,13 +1094,13 @@ h3 {
 
 @media (max-width: 620px) {
   .logo img {
-    width: 210px;
-    height: 60px;
+    width: 220px;
+    height: 62px;
   }
 
   .footer .logo img {
-    width: 200px;
-    height: 78px;
+    width: 210px;
+    height: 82px;
   }
 
   .logo-copy strong {
